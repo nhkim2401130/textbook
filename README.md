@@ -1,4 +1,4 @@
-# DONGWHA SCM 교안 작성 구조 가이드
+# DONGWHA SCM 교안 운영 구조 가이드
 
 > GitHub Pages 기반 웹서버 운영을 전제로 한 폴더 구조 및 파일 관리 가이드입니다.
 
