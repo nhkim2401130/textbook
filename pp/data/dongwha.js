@@ -36,7 +36,32 @@ const TCODE={
   CK24:{title:"표준원가 마킹 및 릴리즈",module:"CO-PC",category:"원가관리",desc:"단건 또는 소량의 자재에 대해 표준원가를 마킹하고 릴리즈합니다.",steps:["<code>CK24</code> 실행","자재 번호, 플랜트, 원가 계산 변형, 기간 입력","마킹(Marking) 실행","릴리즈(Release) 실행"],tip:"연간 자재마스터 갱신 시에는 CK40N으로 일괄 처리하고, 단건 수정은 CK24를 활용합니다."},
   CK11N:{title:"단건 원가 계산 (표준원가)",module:"CO-PC",category:"원가관리",desc:"단일 자재의 표준원가를 계산합니다.",steps:["<code>CK11N</code> 실행","자재 번호, 플랜트, 원가 계산 변형, 기간 입력","실행(F8)하여 원가 계산 결과 확인","저장 후 CK24로 마킹/릴리즈 진행"],tip:"원가 계산 결과만 확인할 때는 저장 없이 조회만 해도 됩니다."},
   MF30:{title:"예비 원가 추정 (반복제조)",module:"PP-REM",category:"반복제조",desc:"반복제조 환경에서 원가 취합처 기준으로 예비 원가를 추정합니다.",steps:["<code>MF30</code> 실행","플랜트, 자재 번호(또는 원가 취합처) 입력","기간(연도/기간) 설정","실행(F8)하여 예비 원가 추정 결과 확인"],tip:"MF30은 KKF6M으로 원가 취합처가 생성된 자재에만 적용 가능합니다."},
-  C223:{title:"생산버전 생성/변경",module:"PP",category:"기준정보",desc:"자재의 생산버전을 생성하거나 변경합니다. BOM과 라우팅을 연결하여 특정 생산 방식을 정의합니다.",steps:["<code>C223</code> 실행","자재 번호 및 플랜트 입력 후 Enter","신규 생산버전 추가: 버전 번호, 유효 기간, BOM 대안, 라우팅 그룹 입력","일관성 검사 실행하여 BOM·라우팅 연결 확인","저장(Ctrl+S)"],tip:"반복제조 자재는 생산버전 생성 후 반드시 KKF6M으로 원가 취합처를 생성해야 합니다."}
+  C223:{title:"생산버전 생성/변경",module:"PP",category:"기준정보",desc:"자재의 생산버전을 생성하거나 변경합니다. BOM과 라우팅을 연결하여 특정 생산 방식을 정의합니다.",steps:["<code>C223</code> 실행","자재 번호 및 플랜트 입력 후 Enter","신규 생산버전 추가: 버전 번호, 유효 기간, BOM 대안, 라우팅 그룹 입력","일관성 검사 실행하여 BOM·라우팅 연결 확인","저장(Ctrl+S)"],tip:"반복제조 자재는 생산버전 생성 후 반드시 KKF6M으로 원가 취합처를 생성해야 합니다."},
+  CO01:{
+    title:"생산오더 생성",
+    module:"PP",
+    category:"생산오더",
+    desc:"생산오더를 직접 생성하는 트랜잭션입니다. 마루공장은 MRP를 통한 계획오더 없이 CO01로 생산오더를 직접 발행하여 생산을 시작합니다.",
+    params:[
+      {field:"Order Type (오더 유형)",desc:"생산오더 유형 선택",example:"PP01",required:true},
+      {field:"Material (자재번호)",desc:"생산할 완제품 자재번호",example:"YJTEST-FG-004",required:true},
+      {field:"Plant (플랜트)",desc:"생산 플랜트",example:"K143",required:true},
+      {field:"Order Quantity (생산수량)",desc:"생산할 수량",example:"100",required:true},
+      {field:"Basic Start Date (시작일)",desc:"생산 시작 예정일",example:"2026-05-12",required:true},
+      {field:"Basic End Date (종료일)",desc:"생산 완료 예정일",example:"2026-05-15",required:true},
+      {field:"Production Version (생산버전)",desc:"사용할 생산버전 (등록된 경우 자동 조회)",example:"0001",required:false}
+    ],
+    steps:[
+      "<code>CO01</code> 실행",
+      "Order Type: <strong>PP01</strong> 입력 후 Enter",
+      "자재번호: <strong>YJTEST-FG-004</strong>, 플랜트: <strong>K143</strong> 입력",
+      "생산수량, 시작일·종료일 입력",
+      "상단 탭에서 BOM·라우팅 자동 연결 확인 — 자재 컴포넌트(BOM) 탭에서 원자재 구성 확인",
+      "저장(Ctrl+S) 후 생성된 생산오더 번호 확인"
+    ],
+    tip:"마루공장은 계획오더 없이 CO01로 생산오더를 직접 발행합니다. 저장 시 BOM 기준으로 원자재 예약(Reservation)이 자동 생성되므로, 오더 생성 전 반드시 원자재 재고를 MB52로 확인하세요.",
+    relatedTcodes:["CO02","CO03","CO15","MB52"]
+  }
 };
 
 const DETAIL={
