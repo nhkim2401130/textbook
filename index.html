@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DONGWHA SCM · 온보딩 가이드</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dw-dark:#00582c;--dw-darker:#003d1e;--dw-fresh:#42883c;--dw-light:#70b140;
+  --dw-light-bg:#f0f7ed;--dw-tint:#e8f4ee;
+  --bg:#ffffff;--bg-soft:#f5f5f2;--bg-subtle:#fafaf7;
+  --border:#eaeae5;--border-strong:#d5d5d0;
+  --text:#0a0a0a;--text-muted:#6b6b66;--text-subtle:#9b9b95;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.12)
+}
+html,body{height:100%;background:var(--bg-soft)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color:var(--text);line-height:1.6;
+  font-size:15px;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased
+}
+
+/* ===== 레이아웃 ===== */
+.wrap{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:60px 24px
+}
+
+/* ===== 헤더 ===== */
+.header{text-align:center;margin-bottom:64px}
+.brand{
+  display:inline-block;font-size:10px;color:var(--dw-dark);font-weight:700;
+  letter-spacing:2px;margin-bottom:16px;padding:4px 12px;
+  border:1px solid var(--dw-tint);background:var(--dw-tint);border-radius:4px
+}
+.title{
+  font-size:36px;font-weight:700;color:var(--text);
+  letter-spacing:-0.035em;line-height:1.2;margin-bottom:12px
+}
+.subtitle{
+  font-size:15px;color:var(--text-muted);line-height:1.6;
+  letter-spacing:-0.01em
+}
+
+/* ===== 법인 선택 (추후 확장용) ===== */
+.corp-selector{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:40px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;padding:6px 8px
+}
+.corp-btn{
+  padding:6px 16px;border-radius:7px;font-size:13px;font-weight:500;
+  cursor:pointer;border:none;background:transparent;color:var(--text-muted);
+  transition:all 0.15s;letter-spacing:-0.01em
+}
+.corp-btn.active{
+  background:var(--dw-dark);color:#fff;
+  box-shadow:0 1px 3px rgba(0,88,44,0.3)
+}
+.corp-btn:hover:not(.active){background:var(--bg-subtle);color:var(--text)}
+.corp-coming{
+  font-size:11px;color:var(--text-subtle);padding:2px 8px;
+  background:var(--bg-subtle);border-radius:4px;
+}
+
+/* ===== 모듈 카드 그리드 ===== */
+.modules{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  width:100%;max-width:1100px
+}
+
+.module-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:16px;padding:28px;
+  cursor:pointer;text-decoration:none;color:inherit;
+  transition:all 0.2s;position:relative;overflow:hidden
+}
+.module-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--card-color, var(--dw-fresh));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.25s ease
+}
+.module-card:hover{
+  border-color:var(--card-color, var(--dw-fresh));
+  box-shadow:var(--shadow-lg);transform:translateY(-3px)
+}
+.module-card:hover::before{transform:scaleX(1)}
+
+.module-card.pp{--card-color:#00582c}
+.module-card.mm{--card-color:#1d4998}
+.module-card.sd{--card-color:#7b3fa0}
+.module-card.fi{--card-color:#b8460b}
+.module-card.hr{--card-color:#0b7a8a}
+.module-card.coming{cursor:default;opacity:0.55}
+.module-card.coming:hover{transform:none;box-shadow:none;border-color:var(--border)}
+.module-card.coming::before{display:none}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.card-badge{
+  font-size:10px;font-weight:700;letter-spacing:1.5px;
+  padding:4px 10px;border-radius:5px;
+  background:var(--card-bg, var(--dw-tint));
+  color:var(--card-color, var(--dw-dark))
+}
+.module-card.pp .card-badge{background:#e8f4ee;color:#00582c}
+.module-card.mm .card-badge{background:#e8edf5;color:#1d4998}
+.module-card.sd .card-badge{background:#f3eef8;color:#7b3fa0}
+.module-card.fi .card-badge{background:#fdf0eb;color:#b8460b}
+.module-card.hr .card-badge{background:#e8f6f8;color:#0b7a8a}
+.module-card.coming .card-badge{background:var(--bg-subtle);color:var(--text-subtle)}
+
+.card-arrow{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--bg-subtle);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;flex-shrink:0
+}
+.module-card:hover .card-arrow{
+  background:var(--card-color, var(--dw-fresh));border-color:transparent
+}
+.module-card:hover .card-arrow svg path{stroke:#fff}
+
+.card-module{
+  font-size:28px;font-weight:700;color:var(--text);
+  letter-spacing:-0.03em;margin-bottom:4px;line-height:1
+}
+.card-name{
+  font-size:14px;font-weight:600;color:var(--text-muted);
+  margin-bottom:14px;letter-spacing:-0.01em
+}
+.card-desc{
+  font-size:12.5px;color:var(--text-subtle);line-height:1.65;
+  margin-bottom:18px
+}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.card-tag{
+  font-size:11px;padding:2px 8px;border-radius:4px;
+  background:var(--bg-subtle);color:var(--text-muted);
+  border:1px solid var(--border)
+}
+.coming-badge{
+  display:inline-block;font-size:11px;padding:3px 10px;
+  background:var(--bg-subtle);color:var(--text-subtle);
+  border:1px solid var(--border);border-radius:20px;margin-top:12px
+}
+
+/* ===== 하단 안내 ===== */
+.footer-note{
+  margin-top:48px;text-align:center;
+  font-size:12.5px;color:var(--text-subtle);line-height:1.8
+}
+.footer-note strong{color:var(--text-muted);font-weight:600}
+
+/* ===== 반응형 ===== */
+@media(max-width:720px){
+  .modules{grid-template-columns:1fr}
+  .title{font-size:26px}
+}
+@media(min-width:721px) and (max-width:960px){
+  .modules{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="brand">DONGWHA SCM</div>
+    <h1 class="title">ERP 온보딩 가이드</h1>
+    <p class="subtitle">학습할 모듈을 선택하세요</p>
+  </header>
+
+  <!-- 법인 선택 탭 (추후 법인 추가 시 활성화) -->
+  <div class="corp-selector">
+    <button class="corp-btn active">동화기업</button>
+    <span class="corp-coming">법인 추가 예정</span>
+  </div>
+
+  <!-- 모듈 카드 -->
+  <div class="modules">
+
+    <!-- SD -->
+    <a class="module-card sd coming" href="#">
+      <div class="card-top">
+        <span class="card-badge">SD</span>
+        <span class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M7 3l4 4-4 4" stroke="#6b6b66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      <div class="card-module">SD</div>
+      <div class="card-name">영업관리</div>
+      <div class="card-desc">수주, 납품, 청구, 반품 등 고객 주문부터 대금 수령까지의 영업 프로세스를 다룹니다.</div>
+      <div class="card-tags">
+        <span class="card-tag">수주관리</span>
+        <span class="card-tag">납품처리</span>
+        <span class="card-tag">청구관리</span>
+        <span class="card-tag">반품처리</span>
+      </div>
+      <span class="coming-badge">작성 예정</span>
+    </a>
+
+    <!-- MM -->
+    <a class="module-card mm coming" href="#">
+      <div class="card-top">
+        <span class="card-badge">MM</span>
+        <span class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M7 3l4 4-4 4" stroke="#6b6b66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      <div class="card-module">MM</div>
+      <div class="card-name">자재관리</div>
+      <div class="card-desc">구매요청, 발주, 입고, 송장처리 등 자재 조달 및 재고 관리 프로세스를 다룹니다.</div>
+      <div class="card-tags">
+        <span class="card-tag">구매요청</span>
+        <span class="card-tag">발주관리</span>
+        <span class="card-tag">입고처리</span>
+        <span class="card-tag">재고관리</span>
+      </div>
+      <span class="coming-badge">작성 예정</span>
+    </a>
+
+    <!-- PP -->
+    <a class="module-card pp" href="./pp/pp.html">
+      <div class="card-top">
+        <span class="card-badge">PP</span>
+        <span class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M7 3l4 4-4 4" stroke="#6b6b66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      <div class="card-module">PP</div>
+      <div class="card-name">생산관리</div>
+      <div class="card-desc">생산계획부터 생산오더 발행, 생산실적 입력, 원가 마감까지 전체 생산 프로세스를 다룹니다.</div>
+      <div class="card-tags">
+        <span class="card-tag">마스터데이터</span>
+        <span class="card-tag">생산계획</span>
+        <span class="card-tag">생산오더</span>
+        <span class="card-tag">생산실적</span>
+        <span class="card-tag">마감관리</span>
+      </div>
+    </a>
+
+    <!-- FI -->
+    <a class="module-card fi coming" href="#">
+      <div class="card-top">
+        <span class="card-badge">FI</span>
+        <span class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M7 3l4 4-4 4" stroke="#6b6b66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      <div class="card-module">FI</div>
+      <div class="card-name">재무회계</div>
+      <div class="card-desc">전표 처리, 채권·채무 관리, 결산 등 재무회계 프로세스를 다룹니다.</div>
+      <div class="card-tags">
+        <span class="card-tag">전표처리</span>
+        <span class="card-tag">채권관리</span>
+        <span class="card-tag">채무관리</span>
+        <span class="card-tag">결산</span>
+      </div>
+      <span class="coming-badge">작성 예정</span>
+    </a>
+
+    <!-- HR -->
+    <a class="module-card hr coming" href="#">
+      <div class="card-top">
+        <span class="card-badge">HR</span>
+        <span class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M7 3l4 4-4 4" stroke="#6b6b66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      <div class="card-module">HR</div>
+      <div class="card-name">인사관리</div>
+      <div class="card-desc">인사마스터, 급여, 근태 등 인사 및 조직 관리 프로세스를 다룹니다.</div>
+      <div class="card-tags">
+        <span class="card-tag">인사마스터</span>
+        <span class="card-tag">급여관리</span>
+        <span class="card-tag">근태관리</span>
+        <span class="card-tag">조직관리</span>
+      </div>
+      <span class="coming-badge">작성 예정</span>
+    </a>
+
+  </div>
+
+  <!-- 하단 안내 -->
+  <p class="footer-note">
+    <strong>DONGWHA SCM팀</strong> 제작 · 문의사항은 SCM팀으로 연락주세요<br>
+    최종 업데이트: 2026-05-11
+  </p>
+
+</div>
+
+</body>
+</html>
