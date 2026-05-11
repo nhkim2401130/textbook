@@ -1,5 +1,4 @@
-[README.md](https://github.com/user-attachments/files/27581538/README.md)
-# DONGWHA SCM 교안 프로젝트 구조 가이드
+# DONGWHA SCM 교안 작성 구조 가이드
 
 > GitHub Pages 기반 웹서버 운영을 전제로 한 폴더 구조 및 파일 관리 가이드입니다.
 
