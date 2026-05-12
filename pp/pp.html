@@ -1127,7 +1127,7 @@ function generateProductionOrder1Diagram(){
 }
 
 function generateProductionOrder2Diagram(){
-  return `<svg width="100%" viewBox="0 0 680 480" xmlns="http://www.w3.org/2000/svg">
+  return `<svg width="100%" viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arrow6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1138,114 +1138,143 @@ function generateProductionOrder2Diagram(){
   </defs>
 
   <!-- 유형 라벨 -->
-  <text x="80"  y="14" text-anchor="middle" font-size="7" fill="#888780">반복제조</text>
-  <text x="225" y="14" text-anchor="middle" font-size="7" fill="#888780">SF시스템 활용 공장</text>
-  <text x="370" y="14" text-anchor="middle" font-size="7" fill="#27500A" font-weight="600">마루공장 ★</text>
-  <text x="525" y="14" text-anchor="middle" font-size="7" fill="#888780">MRP</text>
+  <text x="62"  y="11" text-anchor="middle" font-size="6.5" fill="#888780">반복제조</text>
+  <text x="185" y="11" text-anchor="middle" font-size="6.5" fill="#888780">SF시스템 활용 공장</text>
+  <text x="330" y="11" text-anchor="middle" font-size="6.5" fill="#27500A" font-weight="600">마루공장 ★</text>
+  <text x="490" y="11" text-anchor="middle" font-size="6.5" fill="#888780">MRP</text>
 
-  <!-- 유형1: 반복제조 -->
-  <rect x="20" y="22" width="120" height="32" rx="6" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
-  <text x="80" y="32" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">반복제조</text>
-  <text x="80" y="44" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">생산 유무 확인</text>
-  <line x1="80" y1="54" x2="80" y2="320" stroke="#888780" stroke-width="0.5"/>
-  <line x1="80" y1="320" x2="341" y2="320" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
+  <!-- ===== 유형1: 반복제조 ===== -->
+  <rect x="16" y="18" width="92" height="24" rx="5" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
+  <text x="62" y="26" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">반복제조</text>
+  <text x="62" y="36" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">생산 유무 확인</text>
+  <text x="62" y="49" text-anchor="middle" font-size="5.5" fill="#6b6b66">생산관리팀</text>
+  <line x1="62" y1="55" x2="62" y2="272" stroke="#888780" stroke-width="0.5"/>
+  <line x1="62" y1="272" x2="274" y2="272" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
 
-  <!-- 유형2: SF -->
-  <rect x="160" y="22" width="130" height="32" rx="6" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
-  <text x="225" y="32" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">생산스케줄</text>
-  <text x="225" y="44" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">시스템 입력</text>
-  <line x1="225" y1="54" x2="225" y2="74" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
-  <rect x="160" y="74" width="130" height="26" rx="6" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
-  <text x="225" y="87" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">SF 기반 오더 생성</text>
-  <line x1="225" y1="100" x2="225" y2="150" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
+  <!-- ===== 유형2: SF 시스템 ===== -->
+  <rect x="130" y="18" width="110" height="24" rx="5" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
+  <text x="185" y="26" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">생산스케줄</text>
+  <text x="185" y="36" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">시스템 입력</text>
+  <text x="185" y="49" text-anchor="middle" font-size="5.5" fill="#6b6b66">생산관리팀 / SF시스템</text>
+  <line x1="185" y1="55" x2="185" y2="68" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
 
-  <!-- 유형3: 마루공장 -->
-  <rect x="308" y="18" width="124" height="66" rx="8" fill="#EAF3DE" stroke="#639922" stroke-width="1.5" stroke-dasharray="4 2"/>
-  <rect x="316" y="26" width="108" height="28" rx="6" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
-  <text x="370" y="40" text-anchor="middle" font-size="7" font-weight="500" fill="#27500A" dominant-baseline="central">생산오더 직접 생성</text>
-  <text x="370" y="72" text-anchor="middle" font-size="6.5" fill="#6b6b66">생산관리팀 / SAP</text>
-  <text x="370" y="84" text-anchor="middle" font-size="6.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('CO01')">CO01</text>
-  <line x1="370" y1="90" x2="370" y2="150" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+  <rect x="130" y="68" width="110" height="22" rx="5" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
+  <text x="185" y="79" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">SF 기반 오더 생성</text>
+  <text x="185" y="96" text-anchor="middle" font-size="5.5" fill="#6b6b66">생산관리팀 / SF시스템</text>
+  <line x1="185" y1="102" x2="185" y2="124" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
 
-  <!-- 유형4: MRP -->
-  <rect x="460" y="22" width="130" height="32" rx="6" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
-  <text x="525" y="32" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">MRP 통한</text>
-  <text x="525" y="44" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">계획오더 생성</text>
-  <line x1="525" y1="54" x2="525" y2="74" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
-  <rect x="460" y="74" width="130" height="26" rx="6" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
-  <text x="525" y="87" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">계획오더 → 생산오더</text>
-  <line x1="525" y1="100" x2="525" y2="150" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
+  <!-- ===== 유형3: 마루공장 ===== -->
+  <rect x="280" y="13" width="100" height="66" rx="7" fill="#EAF3DE" stroke="#639922" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <rect x="287" y="19" width="86" height="22" rx="5" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+  <text x="330" y="30" text-anchor="middle" font-size="6.5" font-weight="500" fill="#27500A" dominant-baseline="central">생산오더 직접 생성</text>
+  <text x="330" y="47" text-anchor="middle" font-size="5.5" fill="#6b6b66">생산관리팀 / SAP</text>
+  <text x="330" y="58" text-anchor="middle" font-size="5.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('CO01')">CO01</text>
+  <line x1="330" y1="79" x2="330" y2="124" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
 
-  <!-- 공통 오더 인터페이스 합류 -->
-  <line x1="225" y1="150" x2="525" y2="150" stroke="#888780" stroke-width="0.5"/>
-  <line x1="344" y1="150" x2="370" y2="150" stroke="#27500A" stroke-width="1.5"/>
-  <line x1="344" y1="150" x2="344" y2="168" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
-  <rect x="264" y="168" width="160" height="30" rx="6" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
-  <text x="344" y="180" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">오더 인터페이스</text>
-  <text x="344" y="192" text-anchor="middle" font-size="6.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('ZPPR006')">ZPPR006</text>
-  <line x1="344" y1="198" x2="344" y2="216" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+  <!-- ===== 유형4: MRP ===== -->
+  <rect x="430" y="18" width="120" height="24" rx="5" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
+  <text x="490" y="26" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">MRP 통한</text>
+  <text x="490" y="36" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">계획오더 생성</text>
+  <text x="490" y="49" text-anchor="middle" font-size="5.5" fill="#6b6b66">생산관리팀 / SAP</text>
+  <text x="490" y="59" text-anchor="middle" font-size="5.5" fill="#378ADD" font-weight="600">
+    <tspan style="cursor:pointer" onclick="openTcode('MD01')">MD01</tspan>
+    <tspan fill="#6b6b66"> / </tspan>
+    <tspan style="cursor:pointer" onclick="openTcode('MD02')">MD02</tspan>
+  </text>
+  <line x1="490" y1="65" x2="490" y2="78" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
 
-  <!-- 다른 시스템 분기 다이아몬드 (중심 344,240) -->
-  <path d="M344,216 L388,240 L344,264 L300,240 Z" fill="none" stroke="#888780" stroke-width="0.5"/>
-  <text x="344" y="234" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">다른 시스템으로</text>
-  <text x="344" y="246" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">오더 인터페이스?</text>
+  <rect x="430" y="78" width="120" height="22" rx="5" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
+  <text x="490" y="89" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">계획오더 → 생산오더</text>
+  <text x="490" y="106" text-anchor="middle" font-size="5.5" fill="#6b6b66">생산관리팀 / SAP</text>
+  <text x="490" y="116" text-anchor="middle" font-size="5.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('MD11')">MD11</text>
+  <line x1="490" y1="122" x2="490" y2="124" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
 
-  <!-- Y → WMS/Prod-IQ 두 박스 사이(y=240) -->
-  <text x="393" y="237" text-anchor="start" font-size="7" fill="#27500A" font-weight="600">Y</text>
-  <line x1="388" y1="240" x2="424" y2="240" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
-  <!-- WMS (위, 중심 y=228) -->
-  <rect x="424" y="216" width="110" height="24" rx="6" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
-  <text x="479" y="228" text-anchor="middle" font-size="7" font-weight="600" fill="#27500A" dominant-baseline="central">WMS (마루공장)</text>
-  <!-- Prod-IQ (아래, 중심 y=252) -->
-  <rect x="424" y="244" width="110" height="24" rx="6" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
-  <text x="479" y="256" text-anchor="middle" font-size="7" fill="#6b6b66" dominant-baseline="central">Prod-IQ (일부 공장)</text>
-  <!-- 두 박스 가운데(y=240) → 오른쪽 → 합류점(344,320) -->
-  <line x1="534" y1="240" x2="626" y2="240" stroke="#27500A" stroke-width="1.5"/>
-  <line x1="626" y1="240" x2="626" y2="320" stroke="#27500A" stroke-width="1.5"/>
-  <line x1="626" y1="320" x2="347" y2="320" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+  <!-- ===== 공통 오더 인터페이스 합류 ===== -->
+  <line x1="185" y1="124" x2="490" y2="124" stroke="#888780" stroke-width="0.5"/>
+  <line x1="304" y1="124" x2="330" y2="124" stroke="#27500A" stroke-width="1.5"/>
+  <line x1="304" y1="124" x2="304" y2="138" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
 
-  <!-- N → SAP 오더관리 → 합류점(344,320) -->
-  <text x="295" y="237" text-anchor="end" font-size="7" fill="#6b6b66">N</text>
-  <line x1="300" y1="240" x2="264" y2="240" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
-  <rect x="144" y="228" width="120" height="24" rx="6" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
-  <text x="204" y="240" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">SAP상의 오더 관리</text>
-  <line x1="204" y1="252" x2="204" y2="320" stroke="#27500A" stroke-width="1.5"/>
-  <line x1="204" y1="320" x2="341" y2="320" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+  <rect x="224" y="138" width="160" height="28" rx="5" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
+  <text x="304" y="149" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">오더 인터페이스</text>
+  <text x="304" y="162" text-anchor="middle" font-size="5.5" fill="#6b6b66">생산관리팀 / SAP</text>
+  <text x="304" y="172" text-anchor="middle" font-size="5.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('ZPPR006')">ZPPR006</text>
+  <line x1="304" y1="166" x2="304" y2="180" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
 
-  <!-- 합류점(344,320) -->
-  <circle cx="344" cy="320" r="3" fill="#27500A"/>
-  <line x1="344" y1="320" x2="344" y2="338" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+  <!-- ===== 다른 시스템 분기 다이아몬드 (중심 304,200) ===== -->
+  <path d="M304,180 L340,200 L304,220 L268,200 Z" fill="none" stroke="#888780" stroke-width="0.5"/>
+  <text x="304" y="196" text-anchor="middle" font-size="6" font-weight="500" fill="#0a0a0a" dominant-baseline="central">다른 시스템으로</text>
+  <text x="304" y="206" text-anchor="middle" font-size="6" font-weight="500" fill="#0a0a0a" dominant-baseline="central">오더 인터페이스?</text>
 
-  <!-- 백플러시 다이아몬드 (중심 344,362) -->
-  <path d="M344,338 L388,362 L344,386 L300,362 Z" fill="none" stroke="#888780" stroke-width="0.5"/>
-  <text x="344" y="356" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">백플러시</text>
-  <text x="344" y="368" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">프로세스 체크</text>
+  <!-- Y → WMS/Prod-IQ (두 박스 사이 y=200) -->
+  <text x="345" y="197" text-anchor="start" font-size="6.5" fill="#27500A" font-weight="600">Y</text>
+  <line x1="340" y1="200" x2="374" y2="200" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+
+  <!-- WMS (위, 중심 y=190) -->
+  <rect x="374" y="178" width="110" height="22" rx="5" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+  <text x="429" y="189" text-anchor="middle" font-size="6.5" font-weight="600" fill="#27500A" dominant-baseline="central">WMS (마루공장)</text>
+  <text x="429" y="205" text-anchor="middle" font-size="5.5" fill="#6b6b66">생산관리팀 / WMS</text>
+  <text x="429" y="214" text-anchor="middle" font-size="5.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('ZPPR006')">ZPPR006</text>
+
+  <!-- Prod-IQ (아래, 중심 y=222) -->
+  <rect x="374" y="218" width="110" height="22" rx="5" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
+  <text x="429" y="229" text-anchor="middle" font-size="6.5" fill="#6b6b66" dominant-baseline="central">Prod-IQ (일부 공장)</text>
+  <text x="429" y="246" text-anchor="middle" font-size="5.5" fill="#6b6b66">생산관리팀 / Prod-IQ</text>
+  <text x="429" y="255" text-anchor="middle" font-size="5.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('ZPPR007')">ZPPR007</text>
+
+  <!-- 두 박스 가운데(y=200) → 오른쪽 → 합류점(304,280) -->
+  <line x1="484" y1="200" x2="630" y2="200" stroke="#27500A" stroke-width="1.5"/>
+  <line x1="630" y1="200" x2="630" y2="280" stroke="#27500A" stroke-width="1.5"/>
+  <line x1="630" y1="280" x2="307" y2="280" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+
+  <!-- N → SAP 오더관리 → 합류점(304,280) -->
+  <text x="262" y="197" text-anchor="end" font-size="6.5" fill="#6b6b66">N</text>
+  <line x1="268" y1="200" x2="234" y2="200" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+  <rect x="114" y="188" width="120" height="24" rx="5" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
+  <text x="174" y="200" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">SAP상의 오더 관리</text>
+  <text x="174" y="218" text-anchor="middle" font-size="5.5" fill="#6b6b66">생산관리팀 / SAP</text>
+  <text x="174" y="227" text-anchor="middle" font-size="5.5" fill="#378ADD" font-weight="600">
+    <tspan style="cursor:pointer" onclick="openTcode('CO03')">CO03</tspan>
+    <tspan fill="#6b6b66"> / </tspan>
+    <tspan style="cursor:pointer" onclick="openTcode('COOIS')">COOIS</tspan>
+  </text>
+  <line x1="174" y1="212" x2="174" y2="280" stroke="#27500A" stroke-width="1.5"/>
+  <line x1="174" y1="280" x2="301" y2="280" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+
+  <!-- 합류점(304,280) -->
+  <circle cx="304" cy="280" r="2.5" fill="#27500A"/>
+  <line x1="304" y1="280" x2="304" y2="294" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+
+  <!-- 백플러시 다이아몬드 (중심 304,312) -->
+  <path d="M304,294 L340,312 L304,330 L268,312 Z" fill="none" stroke="#888780" stroke-width="0.5"/>
+  <text x="304" y="308" text-anchor="middle" font-size="6" font-weight="500" fill="#0a0a0a" dominant-baseline="central">백플러시</text>
+  <text x="304" y="318" text-anchor="middle" font-size="6" font-weight="500" fill="#0a0a0a" dominant-baseline="central">프로세스 체크</text>
 
   <!-- N → Regular Consumption -->
-  <text x="392" y="360" font-size="7" fill="#6b6b66">N</text>
-  <line x1="388" y1="362" x2="436" y2="362" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
-  <rect x="436" y="350" width="82" height="24" rx="6" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
-  <text x="477" y="362" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a" dominant-baseline="central">Regular Consumption</text>
-  <line x1="477" y1="374" x2="477" y2="410" stroke="#888780" stroke-width="0.5"/>
-  <line x1="477" y1="410" x2="384" y2="410" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
+  <text x="344" y="309" text-anchor="start" font-size="6.5" fill="#6b6b66">N</text>
+  <line x1="340" y1="312" x2="380" y2="312" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
+  <rect x="380" y="300" width="82" height="24" rx="5" fill="#f5f5f2" stroke="#b0b0a8" stroke-width="0.5"/>
+  <text x="421" y="312" text-anchor="middle" font-size="6.5" font-weight="500" fill="#0a0a0a" dominant-baseline="central">Regular Consumption</text>
+  <line x1="421" y1="324" x2="421" y2="356" stroke="#888780" stroke-width="0.5"/>
+  <line x1="421" y1="356" x2="340" y2="356" stroke="#888780" stroke-width="0.5" marker-end="url(#arrow6)"/>
 
   <!-- Y → 생산 -->
-  <text x="322" y="394" text-anchor="middle" font-size="7" fill="#27500A" font-weight="600">Y</text>
-  <line x1="344" y1="386" x2="344" y2="404" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
+  <text x="283" y="342" text-anchor="middle" font-size="6.5" fill="#27500A" font-weight="600">Y</text>
+  <line x1="304" y1="330" x2="304" y2="344" stroke="#27500A" stroke-width="1.5" marker-end="url(#arrow6g)"/>
 
   <!-- 생산 노드 -->
-  <rect x="304" y="404" width="80" height="28" rx="14" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
-  <text x="344" y="418" text-anchor="middle" font-size="8" font-weight="600" fill="#27500A" dominant-baseline="central">생산</text>
+  <rect x="267" y="344" width="74" height="24" rx="12" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+  <text x="304" y="356" text-anchor="middle" font-size="7.5" font-weight="600" fill="#27500A" dominant-baseline="central">생산</text>
 
   <!-- 범례 -->
-  <line x1="20" y1="456" x2="40" y2="456" stroke="#27500A" stroke-width="1.5"/>
-  <text x="46" y="460" font-size="7" fill="#27500A" dominant-baseline="central">마루공장 프로세스</text>
-  <line x1="190" y1="456" x2="210" y2="456" stroke="#888780" stroke-width="0.5"/>
-  <text x="216" y="460" font-size="7" fill="#6b6b66" dominant-baseline="central">참고용</text>
-  <rect x="310" y="451" width="10" height="10" rx="2" fill="#EAF3DE" stroke="#639922" stroke-width="1"/>
-  <text x="326" y="460" font-size="7" fill="#27500A" dominant-baseline="central">마루공장 적용</text>
+  <line x1="16" y1="386" x2="32" y2="386" stroke="#27500A" stroke-width="1.5"/>
+  <text x="37" y="390" font-size="6" fill="#27500A" dominant-baseline="central">마루공장 프로세스</text>
+  <line x1="160" y1="386" x2="176" y2="386" stroke="#888780" stroke-width="0.5"/>
+  <text x="181" y="390" font-size="6" fill="#6b6b66" dominant-baseline="central">참고용</text>
+  <rect x="298" y="382" width="8" height="8" rx="1.5" fill="#EAF3DE" stroke="#639922" stroke-width="0.8"/>
+  <text x="310" y="390" font-size="6" fill="#27500A" dominant-baseline="central">마루공장 적용</text>
 </svg>`;
 }
+
 
 
 function renderStatic(name,l1){
