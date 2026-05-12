@@ -1397,6 +1397,15 @@ function renderStatic(name,l1){
 function renderDetail(name,l1){
   curL2=name;
   if(name==='전체 시스템 구성도'||name==='생산 프로세스 흐름'){renderStatic(name,l1);return;}
+  // ※ 샘플 공개용: 01 시작하기·03 생산계획 외 준비중 처리
+  const PREVIEW_L1=['시작하기','생산계획'];
+  if(!PREVIEW_L1.includes(l1)){
+    pageDetail.innerHTML=`
+      <div class="breadcrumb"><span class="breadcrumb-tag">${l1}</span><span>/</span><span>${name}</span></div>
+      <h1>${name}</h1>
+      <div class="placeholder">상세 매뉴얼 내용이 준비 중입니다.</div>`;
+    showPage('detail');return;
+  }
   const d=DETAIL[name];
   if(!d){
     pageDetail.innerHTML=`
