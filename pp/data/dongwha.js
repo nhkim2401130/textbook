@@ -34,7 +34,32 @@ const TCODE={
   MM06:{title:"자재마스터 삭제 플래그 설정",module:"MM",category:"자재마스터",desc:"사용하지 않는 자재에 삭제 플래그를 설정합니다. 실제 삭제가 아닌 삭제 예정 표시입니다.",steps:["<code>MM06</code> 실행","삭제 플래그를 설정할 자재 번호 입력","삭제 레벨 선택 (전체/플랜트/영업 조직 등)","저장(Ctrl+S)"],tip:"삭제 플래그 설정 자재는 신규 오더 발행이 불가합니다. 기존 오더 영향 여부를 먼저 확인하세요."},
   CK40N:{title:"원가 계산 실행 (표준원가 일괄)",module:"CO-PC",category:"원가관리",desc:"원가 계산 런을 생성하여 다수 자재의 표준원가를 일괄 계산·릴리즈합니다.",steps:["<code>CK40N</code> 실행","원가 계산 런 이름 및 날짜 설정 후 생성","Selection 탭: 플랜트, 자재 범위 설정","Costing 탭: 원가 계산 실행","Analysis 탭: 오류 자재 확인","Marking 탭: 표준원가 마킹","Release 탭: 표준원가 릴리즈"],tip:"릴리즈는 회계연도 기간 내 1회만 가능합니다. 반드시 원가팀 승인 후 진행하세요."},
   CK24:{title:"표준원가 마킹 및 릴리즈",module:"CO-PC",category:"원가관리",desc:"단건 또는 소량의 자재에 대해 표준원가를 마킹하고 릴리즈합니다.",steps:["<code>CK24</code> 실행","자재 번호, 플랜트, 원가 계산 변형, 기간 입력","마킹(Marking) 실행","릴리즈(Release) 실행"],tip:"연간 자재마스터 갱신 시에는 CK40N으로 일괄 처리하고, 단건 수정은 CK24를 활용합니다."},
-  CK11N:{title:"단건 원가 계산 (표준원가)",module:"CO-PC",category:"원가관리",desc:"단일 자재의 표준원가를 계산합니다.",steps:["<code>CK11N</code> 실행","자재 번호, 플랜트, 원가 계산 변형, 기간 입력","실행(F8)하여 원가 계산 결과 확인","저장 후 CK24로 마킹/릴리즈 진행"],tip:"원가 계산 결과만 확인할 때는 저장 없이 조회만 해도 됩니다."},
+  CK11N:{
+    title:"단건 원가 계산 (표준원가)",
+    module:"CO-PC",
+    category:"원가관리",
+    desc:"단일 자재에 대한 표준원가(단위원가)를 개별적으로 계산하는 트랜잭션입니다. CK40N이 여러 자재를 일괄 처리한다면, CK11N은 특정 자재 1건의 원가를 계산·검증할 때 사용합니다. 신규 자재마스터 생성 후 표준원가 확인, BOM·라우팅 변경 후 원가 영향 사전 검토, 또는 소수 자재에 대한 원가 재계산 시 활용합니다.",
+    params:[
+      {field:"Material (자재번호)",desc:"원가를 계산할 자재 코드",example:"YJTEST-FG-004",required:true},
+      {field:"Plant (플랜트)",desc:"계산 대상 플랜트",example:"K143",required:true},
+      {field:"Costing Variant (원가계산 변형)",desc:"원가계산 방식 설정값<br>• PPC1: 표준원가 계획 (일반)",example:"PPC1",required:true},
+      {field:"Costing Version (원가계산 버전)",desc:"버전 관리용. 통상 01 사용",example:"01",required:true},
+      {field:"Costing Date From (시작일)",desc:"원가 유효 시작일",example:"2026-01-01",required:true},
+      {field:"Costing Date To (종료일)",desc:"원가 유효 종료일",example:"2026-12-31",required:true},
+      {field:"Lot Size (로트 사이즈)",desc:"원가 계산 기준 수량. 자재마스터 기본값 자동 적용",example:"1",required:false}
+    ],
+    steps:[
+      "<code>CK11N</code> 실행",
+      "자재번호 <strong>YJTEST-FG-004</strong>, 플랜트 <strong>K143</strong> 입력",
+      "원가계산 변형 <strong>PPC1</strong>, 버전 <strong>01</strong> 입력",
+      "원가계산 기간 From <strong>2026-01-01</strong> / To <strong>2026-12-31</strong> 입력 후 Enter (F8)",
+      "원가 구성 결과 확인 — 재료비 / 가공비 / 제조간접비 항목별 금액 검토",
+      "이상 없으면 저장(Ctrl+S) — 원가 계산 결과가 코스팅 런으로 저장됨",
+      "표준원가로 확정하려면 {CK24}로 마킹 및 릴리즈 처리"
+    ],
+    tip:"CK11N은 원가를 <strong>계산</strong>하는 단계이고, 실제 표준원가로 <strong>확정</strong>하려면 반드시 CK24(마킹 → 릴리즈)를 실행해야 합니다. 결과만 확인할 때는 저장 없이 조회만 해도 됩니다. BOM이나 라우팅 변경 후 원가 영향을 사전 검토할 때 특히 유용합니다.",
+    relatedTcodes:["CK40N","CK24","KKF6M","MM03"]
+  },
   MF30:{title:"예비 원가 추정 (반복제조)",module:"PP-REM",category:"반복제조",desc:"반복제조 환경에서 원가 취합처 기준으로 예비 원가를 추정합니다.",steps:["<code>MF30</code> 실행","플랜트, 자재 번호(또는 원가 취합처) 입력","기간(연도/기간) 설정","실행(F8)하여 예비 원가 추정 결과 확인"],tip:"MF30은 KKF6M으로 원가 취합처가 생성된 자재에만 적용 가능합니다."},
   C223:{title:"생산버전 생성/변경",module:"PP",category:"기준정보",desc:"자재의 생산버전을 생성하거나 변경합니다. BOM과 라우팅을 연결하여 특정 생산 방식을 정의합니다.",steps:["<code>C223</code> 실행","자재 번호 및 플랜트 입력 후 Enter","신규 생산버전 추가: 버전 번호, 유효 기간, BOM 대안, 라우팅 그룹 입력","일관성 검사 실행하여 BOM·라우팅 연결 확인","저장(Ctrl+S)"],tip:"반복제조 자재는 생산버전 생성 후 반드시 KKF6M으로 원가 취합처를 생성해야 합니다."},
   CO01:{
