@@ -1057,15 +1057,6 @@ function generateGeneralMaterialPRDiagram(){
   <text x="336" y="189" font-size="8" fill="#6b6b66">다음 프로세스</text>
 </svg>`;
 }
-const NAV=[
-  {l1:"Overview",num:"01",items:["전체 시스템 구성도","조직구조","구매 프로세스 흐름","재고 프로세스 흐름"]},
-  {l1:"마스터 데이터",num:"02",items:["원부재료","일반자재","BP"]},
-  {l1:"구매 관리",num:"03",items:["구매요청","구매오더","일반자재 입고","원부재료 입고","송장 관리","수입 구매"]},
-  {l1:"자재/재고",num:"04",items:["기타출고","일반자재 출고","관계사 이전전기","플랜트 이전전기","저장위치 이전전기","재고 관리 (조회)","재고 실사"]},
-  {l1:"반품",num:"05",items:["반품 구매오더","반품 자재출고"]},
-  {l1:"마감",num:"06",items:["물류 마감","비용 마감"]}
-];
-
 function renderDetail(name,l1){
   curL2=name;
   const d=DETAIL[name];
