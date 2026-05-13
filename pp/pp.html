@@ -279,6 +279,7 @@ function renderDetail(name,l1){
       else if(sec.svgDiagramId==='productionPlanning') svg=generateProductionPlanningDiagram();
       else if(sec.svgDiagramId==='productionOrder1') svg=generateProductionOrder1Diagram();
       else if(sec.svgDiagramId==='productionOrder2') svg=generateProductionOrder2Diagram();
+      else if(sec.svgDiagramId==='productionOrderResult') svg=generateProductionOrderResultDiagram();
       else svg=generateProductionPlanningDiagram();
       h+=`<div class="mermaid-wrap">${svg}</div>`;
     }
@@ -327,7 +328,14 @@ function changeCorp(corpId){
     buildAccordion();
     document.querySelectorAll('.accordion-item').forEach(item=>{const t=item.querySelector('.accordion-title')?.textContent;if(openCats.includes(t))item.classList.add('open');else item.classList.remove('open');});
     if(savedPage&&DETAIL[savedPage]){const target=document.querySelector(`.submenu-item[data-name="${savedPage}"]`);if(target){document.querySelectorAll('.submenu-item').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.accordion-item').forEach(a=>a.classList.remove('has-active'));target.classList.add('active');target.closest('.accordion-item')?.classList.add('open','has-active');}renderDetail(savedPage,savedL1);}
-    else renderStatic('전체 시스템 구성도','시작하기');
+    else {
+      const first=document.querySelector('.submenu-item');
+      if(first){
+        first.classList.add('active');
+        first.closest('.accordion-item').classList.add('open','has-active');
+        renderDetail(first.dataset.name,first.dataset.l1);
+      } else renderStatic('전체 시스템 구성도','시작하기');
+    }
     loading.classList.remove('show');
   }).catch(src=>{alert('파일 로드 실패: '+src);loading.classList.remove('show');});
 }
@@ -345,7 +353,12 @@ function changeCorp(corpId){
     loadScript('./data/dwe.js')
   ]).then(()=>{
     buildAccordion();
-    renderStatic('전체 시스템 구성도','시작하기');
+    const first=document.querySelector('.submenu-item');
+    if(first){
+      first.classList.add('active');
+      first.closest('.accordion-item').classList.add('open','has-active');
+      renderDetail(first.dataset.name,first.dataset.l1);
+    } else renderStatic('전체 시스템 구성도','시작하기');
   }).catch(src=>alert('파일 로드 실패: '+src));
 })();
 </script>
