@@ -168,79 +168,106 @@ function generateGeneralMaterialPRDiagram(){
 }
 
 function generateBPDiagram(){
-  return `<svg width="100%" viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg">
+  return `<svg width="100%" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="arrowBP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M2 1L8 5L2 9" fill="none" stroke="#6b6b66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <marker id="arrowBPg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M2 1L8 5L2 9" fill="none" stroke="#639922" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
 
-  <!-- 1. 벤더 등록 여부 조회 -->
-  <rect x="10" y="70" width="100" height="32" rx="6" fill="#e8edf5" stroke="#1d4998" stroke-width="0.6"/>
-  <text x="60" y="83" text-anchor="middle" font-size="8" font-weight="500" fill="#0c447c">벤더 등록</text>
-  <text x="60" y="93" text-anchor="middle" font-size="8" font-weight="500" fill="#0c447c">여부 조회</text>
-  <text x="60" y="113" text-anchor="middle" font-size="6.5" fill="#6b6b66">요청부서 / 업무서비스</text>
-  <line x1="110" y1="86" x2="130" y2="86" stroke="#6b6b66" stroke-width="1" marker-end="url(#arrowBP)"/>
+  <!-- 1. 벤더 등록 여부 조회 (클릭 — 업무서비스 BP 조회 매뉴얼) -->
+  <g style="cursor:pointer" onclick="openSystem('업무서비스 BP — 조회')">
+    <rect x="20" y="95" width="80" height="30" rx="5" fill="#ffffff" stroke="#1d4998" stroke-width="0.8"/>
+    <circle cx="28" cy="103" r="6" fill="#00582c"/>
+    <text x="28" y="105.5" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">1</text>
+    <text x="60" y="113.5" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a">벤더 등록 여부 조회</text>
+    <text x="60" y="138" text-anchor="middle" font-size="6" fill="#1d4998" font-weight="600">요청부서 / 업무서비스</text>
+  </g>
 
-  <!-- 2. 신규/변경 요청문서 작성 -->
-  <rect x="130" y="70" width="110" height="32" rx="6" fill="#e8edf5" stroke="#1d4998" stroke-width="0.6"/>
-  <text x="185" y="83" text-anchor="middle" font-size="8" font-weight="500" fill="#0c447c">신규/변경</text>
-  <text x="185" y="93" text-anchor="middle" font-size="8" font-weight="500" fill="#0c447c">요청문서 작성</text>
-  <text x="185" y="113" text-anchor="middle" font-size="6.5" fill="#6b6b66">요청부서 / 업무서비스</text>
-  <line x1="240" y1="86" x2="260" y2="86" stroke="#6b6b66" stroke-width="1" marker-end="url(#arrowBP)"/>
+  <line x1="100" y1="110" x2="118" y2="110" stroke="#6b6b66" stroke-width="1" marker-end="url(#arrow)"/>
 
-  <!-- 3. 결재 상신 -->
-  <rect x="260" y="70" width="90" height="32" rx="6" fill="#e8edf5" stroke="#1d4998" stroke-width="0.6"/>
-  <text x="305" y="83" text-anchor="middle" font-size="8" font-weight="500" fill="#0c447c">결재 상신</text>
-  <text x="305" y="93" text-anchor="middle" font-size="8" font-weight="500" fill="#0c447c">(그린넷)</text>
-  <text x="305" y="113" text-anchor="middle" font-size="6.5" fill="#6b6b66">요청부서</text>
-  <line x1="350" y1="86" x2="370" y2="86" stroke="#6b6b66" stroke-width="1" marker-end="url(#arrowBP)"/>
+  <!-- 2. 신규/변경 요청문서 작성 (클릭 — 업무서비스 BP 요청문서 작성 매뉴얼) -->
+  <g style="cursor:pointer" onclick="openSystem('업무서비스 BP — 요청문서 작성')">
+    <rect x="118" y="95" width="86" height="30" rx="5" fill="#ffffff" stroke="#1d4998" stroke-width="0.8"/>
+    <circle cx="126" cy="103" r="6" fill="#00582c"/>
+    <text x="126" y="105.5" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">2</text>
+    <text x="161" y="109" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a">신규/변경</text>
+    <text x="161" y="118" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a">요청문서 작성</text>
+    <text x="161" y="138" text-anchor="middle" font-size="6" fill="#1d4998" font-weight="600">요청부서 / 업무서비스</text>
+  </g>
 
-  <!-- 4. 결재 승인 -->
-  <rect x="370" y="70" width="90" height="32" rx="6" fill="#EAF3DE" stroke="#639922" stroke-width="0.6"/>
-  <text x="415" y="83" text-anchor="middle" font-size="8" font-weight="500" fill="#27500A">결재 승인</text>
-  <text x="415" y="93" text-anchor="middle" font-size="8" font-weight="500" fill="#27500A">(그린넷)</text>
-  <text x="415" y="113" text-anchor="middle" font-size="6.5" fill="#6b6b66">결재선</text>
-  <line x1="460" y1="86" x2="480" y2="86" stroke="#639922" stroke-width="1" marker-end="url(#arrowBPg)"/>
+  <line x1="204" y1="110" x2="222" y2="110" stroke="#6b6b66" stroke-width="1" marker-end="url(#arrow)"/>
 
-  <!-- 5. 벤더마스터 자동 반영 -->
-  <rect x="480" y="70" width="110" height="32" rx="6" fill="#EAF3DE" stroke="#639922" stroke-width="0.6"/>
-  <text x="535" y="83" text-anchor="middle" font-size="8" font-weight="500" fill="#27500A">벤더마스터</text>
-  <text x="535" y="93" text-anchor="middle" font-size="8" font-weight="500" fill="#27500A">자동 반영</text>
-  <text x="535" y="113" text-anchor="middle" font-size="6.5" fill="#6b6b66">SAP 자동 (5분 이내)</text>
-  <text x="535" y="61" text-anchor="middle" font-size="6.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('ZMMR065')">ZMMR065</text>
-  <line x1="590" y1="86" x2="610" y2="86" stroke="#639922" stroke-width="1" marker-end="url(#arrowBPg)"/>
+  <!-- 3. 요청문서 결재 상신 -->
+  <rect x="222" y="95" width="84" height="30" rx="5" fill="#ffffff" stroke="#6b6b66" stroke-width="0.5"/>
+  <circle cx="230" cy="103" r="6" fill="#00582c"/>
+  <text x="230" y="105.5" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">3</text>
+  <text x="264" y="113.5" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a">요청문서 결재 상신</text>
+  <text x="264" y="138" text-anchor="middle" font-size="6" fill="#6b6b66">요청부서 / GREEN NET</text>
 
-  <!-- 6. 오류 발생 시 -->
-  <path d="M 645 70 L 660 86 L 645 102 L 630 86 Z" fill="#fff8e5" stroke="#b8860b" stroke-width="0.6"/>
-  <text x="645" y="89" text-anchor="middle" font-size="7" fill="#6b5310">오류?</text>
+  <line x1="306" y1="110" x2="324" y2="110" stroke="#6b6b66" stroke-width="1" marker-end="url(#arrow)"/>
 
-  <!-- Y: 오류 수정 재처리 -->
-  <text x="665" y="84" font-size="6.5" fill="#D85A30">Y</text>
-  <line x1="660" y1="86" x2="690" y2="86" stroke="#D85A30" stroke-width="1" marker-end="url(#arrowBP)"/>
-  <rect x="690" y="70" width="90" height="32" rx="6" fill="#ffffff" stroke="#6b6b66" stroke-width="0.6"/>
-  <text x="735" y="83" text-anchor="middle" font-size="8" fill="#0a0a0a">오류 확인</text>
-  <text x="735" y="93" text-anchor="middle" font-size="8" fill="#0a0a0a">수정·재처리</text>
-  <text x="735" y="113" text-anchor="middle" font-size="6.5" fill="#6b6b66">SCM팀</text>
-  <text x="735" y="61" text-anchor="middle" font-size="6.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('ZMMR066')">ZMMR066</text>
+  <!-- 4. 요청문서 결재 승인 -->
+  <rect x="324" y="95" width="84" height="30" rx="5" fill="#ffffff" stroke="#6b6b66" stroke-width="0.5"/>
+  <circle cx="332" cy="103" r="6" fill="#00582c"/>
+  <text x="332" y="105.5" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">4</text>
+  <text x="366" y="113.5" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a">요청문서 결재 승인</text>
+  <text x="366" y="138" text-anchor="middle" font-size="6" fill="#6b6b66">요청부서 / GREEN NET</text>
 
-  <!-- N: 상태 조회 -->
-  <text x="650" y="105" font-size="6.5" fill="#639922">N</text>
-  <line x1="645" y1="102" x2="645" y2="140" stroke="#639922" stroke-width="1" marker-end="url(#arrowBP)"/>
-  <rect x="590" y="140" width="110" height="32" rx="6" fill="#e8edf5" stroke="#1d4998" stroke-width="0.6"/>
-  <text x="645" y="153" text-anchor="middle" font-size="8" fill="#0c447c">요청문서 상태 조회</text>
-  <text x="645" y="163" text-anchor="middle" font-size="8" fill="#0c447c">(Completed 확인)</text>
-  <text x="645" y="181" text-anchor="middle" font-size="6.5" fill="#6b6b66">요청부서 / 업무서비스</text>
+  <line x1="408" y1="110" x2="426" y2="110" stroke="#6b6b66" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- 5. 벤더 자동 생성/변경 -->
+  <rect x="426" y="95" width="92" height="30" rx="5" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+  <circle cx="434" cy="103" r="6" fill="#00582c"/>
+  <text x="434" y="105.5" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">5</text>
+  <text x="472" y="109" text-anchor="middle" font-size="7" font-weight="500" fill="#27500A">벤더 자동</text>
+  <text x="472" y="118" text-anchor="middle" font-size="7" font-weight="500" fill="#27500A">생성·변경</text>
+  <text x="445" y="86" text-anchor="end" font-size="6" fill="#6b6b66">시스템 자동 / SAP</text>
+  <text x="445" y="78" text-anchor="end" font-size="6" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('ZMMR065')">ZMMR065</text>
+
+  <!-- 오류 분기 -->
+  <text x="525" y="78" font-size="6" fill="#D85A30" font-weight="500">오류</text>
+  <path d="M 518 102 L 565 102 L 565 92" stroke="#D85A30" stroke-width="1" fill="none" marker-end="url(#arrow-orange)"/>
+
+  <!-- 정상 → 7번 -->
+  <text x="525" y="135" font-size="6" fill="#639922" font-weight="500">정상</text>
+  <line x1="518" y1="118" x2="660" y2="118" stroke="#639922" stroke-width="1" marker-end="url(#arrow-green)"/>
+
+  <!-- 6. 벤더 수정·등록 (오류 시) -->
+  <rect x="540" y="35" width="80" height="56" rx="5" fill="#FFF4EE" stroke="#D85A30" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <circle cx="548" cy="43" r="6" fill="#D85A30"/>
+  <text x="548" y="45.5" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">6</text>
+  <text x="585" y="60" text-anchor="middle" font-size="7" font-weight="500" fill="#7A2F0F">벤더 수정·등록</text>
+  <text x="585" y="73" text-anchor="middle" font-size="6" fill="#6b6b66">ERP팀 / SAP</text>
+  <text x="585" y="83" text-anchor="middle" font-size="6.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('ZMMR066')">ZMMR066</text>
+
+  <!-- 6 → 5 재처리 -->
+  <path d="M 540 63 L 500 63 L 500 95" stroke="#D85A30" stroke-width="1" fill="none" stroke-dasharray="3,2" marker-end="url(#arrow-orange)"/>
+  <text x="503" y="73" font-size="6" fill="#D85A30">수정 후 재처리</text>
+
+  <!-- 7. 요청문서 상태 조회 (클릭 — 업무서비스 BP 상태 조회 매뉴얼) -->
+  <g style="cursor:pointer" onclick="openSystem('업무서비스 BP — 상태 조회')">
+    <rect x="660" y="95" width="84" height="30" rx="5" fill="#ffffff" stroke="#1d4998" stroke-width="0.8"/>
+    <circle cx="668" cy="103" r="6" fill="#00582c"/>
+    <text x="668" y="105.5" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">7</text>
+    <text x="702" y="113.5" text-anchor="middle" font-size="7" font-weight="500" fill="#0a0a0a">요청문서 상태 조회</text>
+    <text x="702" y="138" text-anchor="middle" font-size="6" fill="#1d4998" font-weight="600">요청부서 / 업무서비스</text>
+  </g>
 
   <!-- 범례 -->
-  <rect x="10" y="168" width="8" height="8" rx="2" fill="#e8edf5" stroke="#1d4998" stroke-width="0.5"/>
-  <text x="22" y="175" font-size="7" fill="#6b6b66">요청부서</text>
-  <rect x="90" y="168" width="8" height="8" rx="2" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
-  <text x="102" y="175" font-size="7" fill="#6b6b66">자동/승인</text>
-  <rect x="170" y="168" width="8" height="8" rx="2" fill="#ffffff" stroke="#6b6b66" stroke-width="0.5"/>
-  <text x="182" y="175" font-size="7" fill="#6b6b66">SCM팀</text>
+  <g transform="translate(20, 185)">
+    <rect x="0" y="0" width="14" height="9" rx="2" fill="#ffffff" stroke="#1d4998" stroke-width="0.8"/>
+    <text x="20" y="7" font-size="7" fill="#6b6b66">사용자 작업 (클릭하여 매뉴얼 보기)</text>
+    <rect x="170" y="0" width="14" height="9" rx="2" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+    <text x="190" y="7" font-size="7" fill="#6b6b66">시스템 자동 처리</text>
+    <rect x="295" y="0" width="14" height="9" rx="2" fill="#FFF4EE" stroke="#D85A30" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <text x="315" y="7" font-size="7" fill="#6b6b66">오류 발생 시 (옵션)</text>
+  </g>
 </svg>`;
 }
