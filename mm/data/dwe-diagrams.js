@@ -211,7 +211,7 @@ function generateBPDiagram(){
   <text x="535" y="83" text-anchor="middle" font-size="8" font-weight="500" fill="#27500A">벤더마스터</text>
   <text x="535" y="93" text-anchor="middle" font-size="8" font-weight="500" fill="#27500A">자동 반영</text>
   <text x="535" y="113" text-anchor="middle" font-size="6.5" fill="#6b6b66">SAP 자동 (5분 이내)</text>
-  <text x="535" y="61" text-anchor="middle" font-size="6.5" fill="#378ADD" font-weight="600">ZMMR065</text>
+  <text x="535" y="61" text-anchor="middle" font-size="6.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('ZMMR065')">ZMMR065</text>
   <line x1="590" y1="86" x2="610" y2="86" stroke="#639922" stroke-width="1" marker-end="url(#arrowBPg)"/>
 
   <!-- 6. 오류 발생 시 -->
@@ -225,7 +225,7 @@ function generateBPDiagram(){
   <text x="735" y="83" text-anchor="middle" font-size="8" fill="#0a0a0a">오류 확인</text>
   <text x="735" y="93" text-anchor="middle" font-size="8" fill="#0a0a0a">수정·재처리</text>
   <text x="735" y="113" text-anchor="middle" font-size="6.5" fill="#6b6b66">SCM팀</text>
-  <text x="735" y="61" text-anchor="middle" font-size="6.5" fill="#378ADD" font-weight="600">ZMMR066</text>
+  <text x="735" y="61" text-anchor="middle" font-size="6.5" fill="#378ADD" font-weight="600" style="cursor:pointer" onclick="openTcode('ZMMR066')">ZMMR066</text>
 
   <!-- N: 상태 조회 -->
   <text x="650" y="105" font-size="6.5" fill="#639922">N</text>
