@@ -598,7 +598,7 @@ tr.auto-row td:first-child{border-left:3px solid var(--dw-light)}
   <div class="corp-dropdown-wrap">
     <span class="corp-dropdown-label">법인</span>
     <select class="corp-dropdown" id="corp-select" onchange="changeCorp(this.value)">
-      <option value="dongwha">동화기업</option>
+      <option value="dwe">동화기업</option>
     </select>
   </div>
 
@@ -1038,7 +1038,12 @@ function changeCorp(corpId){
     loadScript('./data/dwe.js')
   ]).then(()=>{
     buildAccordion();
-    showPage('home');
+    const first=document.querySelector('.submenu-item');
+    if(first){
+      first.classList.add('active');
+      first.closest('.accordion-item').classList.add('open','has-active');
+      renderDetail(first.dataset.name,first.dataset.l1);
+    } else showPage('home');
   }).catch(src=>alert('파일 로드 실패: '+src));
 })();
 </script>
