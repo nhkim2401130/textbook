@@ -455,8 +455,8 @@ tr.auto-row td:first-child{border-left:3px solid var(--dw-light)}
 .field-table tr:last-child td{border-bottom:none}
 .field-table .req{color:#c0392b;font-weight:700;font-size:10.5px;margin-left:4px}
 .field-table .opt{color:var(--text-subtle);font-weight:500;font-size:10.5px;margin-left:4px}
-.req-badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10.5px;font-weight:600;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1}
-.opt-badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10.5px;font-weight:500;background:var(--bg-subtle);color:var(--text-subtle);border:1px solid var(--border)}
+.req-badge{display:inline-block;padding:2px 8px;background:#d32f2f;color:#fff;border-radius:4px;font-size:11px;font-weight:600}
+.opt-badge{display:inline-block;padding:2px 8px;background:#757575;color:#fff;border-radius:4px;font-size:11px;font-weight:600}
 
 /* Status 배지 */
 .status-pill{
@@ -503,6 +503,21 @@ tr.auto-row td:first-child{border-left:3px solid var(--dw-light)}
   font-size:13px;background:var(--dw-light-bg);border-left:2px solid var(--dw-light);
   padding:10px 14px;border-radius:0 7px 7px 0;color:#1f4d1a;line-height:1.65;margin-top:12px
 }
+
+/* 필수 입력값 테이블 */
+.tc-params-table{width:85%;max-width:900px;border-collapse:collapse;font-size:13px;margin:14px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.tc-params-table thead{background:var(--bg-subtle)}
+.tc-params-table th{text-align:left;padding:12px 14px;font-weight:600;border-bottom:2px solid var(--border);font-size:12px}
+.tc-params-table td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.tc-params-table tbody tr:last-child td{border-bottom:none}
+.tc-params-table code{background:var(--bg-subtle);padding:2px 6px;border-radius:3px;font-size:12px;color:var(--dw-dark)}
+
+/* 연관 T-Code 목록 */
+.related-tcodes{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.related-tcode-item{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.2s}
+.related-tcode-item:hover{background:var(--dw-tint);border-color:var(--dw-fresh);transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,0.1)}
+.related-tcode-code{font-family:monospace;font-weight:700;color:var(--dw-dark);font-size:13px}
+.related-tcode-title{font-size:12px;color:var(--text-muted)}
 
 .tc-screenshot{
   margin:20px 0;padding:16px;background:var(--bg-subtle);
