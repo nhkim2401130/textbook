@@ -323,7 +323,7 @@ function changeCorp(corpId){
     loadScript(`./data/${corpId}-diagrams.js`,'corp-diagrams').catch(()=>loadScript('./data/dwe-diagrams.js','corp-diagrams')),
     loadScript(`./data/${corpId}.js`,'corp-data')
   ]).then(()=>{
-    document.getElementById('sidebar-title').textContent=`DONGWHA SCM · PP (${CORP_META.name})`;
+    document.getElementById('sidebar-title').textContent='DONGWHA SCM · PP';
     buildAccordion();
     document.querySelectorAll('.accordion-item').forEach(item=>{const t=item.querySelector('.accordion-title')?.textContent;if(openCats.includes(t))item.classList.add('open');else item.classList.remove('open');});
     if(savedPage&&DETAIL[savedPage]){const target=document.querySelector(`.submenu-item[data-name="${savedPage}"]`);if(target){document.querySelectorAll('.submenu-item').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.accordion-item').forEach(a=>a.classList.remove('has-active'));target.classList.add('active');target.closest('.accordion-item')?.classList.add('open','has-active');}renderDetail(savedPage,savedL1);}
@@ -332,13 +332,18 @@ function changeCorp(corpId){
   }).catch(src=>{alert('파일 로드 실패: '+src);loading.classList.remove('show');});
 }
 (function init(){
-  function loadScript(src,id){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.id=id;s.src=src;s.onload=resolve;s.onerror=()=>reject(src);document.body.appendChild(s);});}
+  function loadScript(src){
+    return new Promise((resolve,reject)=>{
+      const s=document.createElement('script');
+      s.src=src;s.onload=resolve;s.onerror=()=>reject(src);
+      document.body.appendChild(s);
+    });
+  }
   Promise.all([
-    loadScript('./data/tcode.js','corp-tcode'),
-    loadScript('./data/dwe-diagrams.js','corp-diagrams'),
-    loadScript('./data/dwe.js','corp-data')
+    loadScript('./data/tcode.js'),
+    loadScript('./data/dwe-diagrams.js'),
+    loadScript('./data/dwe.js')
   ]).then(()=>{
-    document.getElementById('sidebar-title').textContent=`DONGWHA SCM · PP (${CORP_META.name})`;
     buildAccordion();
     renderStatic('전체 시스템 구성도','시작하기');
   }).catch(src=>alert('파일 로드 실패: '+src));
