@@ -252,14 +252,90 @@ tcBack.onclick=()=>showPage('detail');
 function renderStatic(name,l1){
   curL2=name;
   if(name==='전체 시스템 구성도'){
-    pageDetail.innerHTML=`<div class="breadcrumb"><span class="breadcrumb-tag">시작하기</span><span>/</span><span>전체 시스템 구성도</span></div><h1>전체 시스템 구성도</h1><p class="page-desc">동화기업 PP 프로세스에서 사용하는 핵심 시스템과 연계 구조를 한눈에 살펴봅니다.</p><div class="info-box"><span class="label">학습 목표</span>SAP ERP(PP/MM/CO) 와 연계 시스템인 WMS, Smart Factory, Prod-IQ 의 역할과 상호 연결 관계를 이해합니다.</div><h2>핵심 시스템</h2><div class="sys-overview"><div class="sys-card"><div class="sys-card-head"><span class="sys-card-dot" style="background:#00582c"></span><span class="sys-card-name">SAP ERP</span><span class="sys-card-tag">Source of Truth</span></div><div class="sys-card-desc">생산 마스터(BOM·라우팅·생산버전), 생산오더, 생산실적, 원가 데이터의 중심 시스템.</div></div><div class="sys-card"><div class="sys-card-head"><span class="sys-card-dot" style="background:#1d4998"></span><span class="sys-card-name">WMS</span><span class="sys-card-tag">창고관리 시스템</span></div><div class="sys-card-desc">완제품·원자재 입출고 및 재고를 바코드 기반으로 관리합니다.</div></div><div class="sys-card" style="background:#fafaf7"><div class="sys-card-head"><span class="sys-card-dot" style="background:#b8860b"></span><span class="sys-card-name" style="color:var(--text-muted)">Smart Factory</span><span class="sys-card-tag">생산 실행 시스템</span></div><div class="sys-card-desc">생산라인의 설비 데이터, 작업 지시, 생산 실적을 실시간으로 수집합니다.</div></div><div class="sys-card" style="background:#fafaf7"><div class="sys-card-head"><span class="sys-card-dot" style="background:#6b3fa0"></span><span class="sys-card-name" style="color:var(--text-muted)">Prod-IQ</span><span class="sys-card-tag">생산 분석 시스템</span></div><div class="sys-card-desc">생산 데이터를 집계·분석하여 KPI 및 실적 리포트를 제공합니다.</div></div></div><div class="tip-box"><span class="label">핵심 포인트</span>모든 트랜잭션의 기준은 SAP ERP 입니다. WMS·Smart Factory·Prod-IQ 는 각 업무 단계에 특화된 시스템이며, 데이터는 ERP로 집계되어 원가·재무에 반영됩니다.</div>`;
+    pageDetail.innerHTML=`
+<div class="breadcrumb"><span class="breadcrumb-tag">시작하기</span><span>/</span><span>전체 시스템 구성도</span></div>
+<h1>전체 시스템 구성도</h1>
+<p class="page-desc">동화기업 마루공장 PP 프로세스에서 사용하는 핵심 시스템과 연계 구조를 한눈에 살펴봅니다.</p>
+<div class="info-box"><span class="label">학습 목표</span>SAP ERP(PP/MM/CO) 와 연계 시스템인 WMS, Smart Factory, Prod-IQ 의 역할과 상호 연결 관계를 이해합니다.</div>
+<h2>핵심 시스템</h2>
+<div class="sys-overview">
+  <div class="sys-card">
+    <div class="sys-card-head"><span class="sys-card-dot" style="background:#00582c"></span><span class="sys-card-name">SAP ERP</span><span class="sys-card-tag">Source of Truth</span></div>
+    <div class="sys-card-desc">생산 마스터(BOM·라우팅·생산버전), 생산오더, 생산실적, 원가 데이터의 중심 시스템. PP·MM·CO 모듈이 연계되어 운영됩니다.</div>
+  </div>
+  <div class="sys-card sys-wms">
+    <div class="sys-card-head"><span class="sys-card-dot" style="background:#1d4998"></span><span class="sys-card-name">WMS</span><span class="sys-card-tag">창고관리 시스템</span></div>
+    <div class="sys-card-desc">완제품·원자재 입출고 및 재고를 바코드 기반으로 관리합니다. ERP와 실시간 인터페이스로 재고 데이터를 동기화합니다.</div>
+  </div>
+  <div class="sys-card sys-sf">
+    <div class="sys-card-head"><span class="sys-card-dot" style="background:#b8860b"></span><span class="sys-card-name">Smart Factory</span><span class="sys-card-tag">생산 실행 시스템</span></div>
+    <div class="sys-card-desc">생산라인의 설비 데이터, 작업 지시, 생산 실적을 실시간으로 수집합니다. ERP 생산오더와 연계되어 실적 자동 반영을 지원합니다.</div>
+  </div>
+  <div class="sys-card sys-piq">
+    <div class="sys-card-head"><span class="sys-card-dot" style="background:#6b3fa0"></span><span class="sys-card-name">Prod-IQ</span><span class="sys-card-tag">생산 분석 시스템</span></div>
+    <div class="sys-card-desc">생산 데이터를 집계·분석하여 KPI 및 실적 리포트를 제공합니다. ERP·Smart Factory 데이터를 기반으로 의사결정을 지원합니다.</div>
+  </div>
+</div>
+<h2>시스템 간 연계 구조</h2>
+<table class="role-table">
+  <thead><tr><th>시스템</th><th>주 사용자</th><th>주요 업무</th><th>ERP 연계 방식</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ttag ttag-prod">SAP ERP</span></td><td>생산관리팀, 사업관리팀, ERP팀</td><td>생산마스터 관리, 생산오더, 원가</td><td>— (중심 시스템)</td></tr>
+    <tr><td><span class="ttag" style="background:#e8edf5;color:#1d4998">WMS</span></td><td>창고·생산 현장</td><td>입고, 출고, 재고 관리 (바코드)</td><td>실시간 I/F (재고 동기화)</td></tr>
+    <tr><td><span class="ttag" style="background:#faeeda;color:#b8860b">Smart Factory</span></td><td>생산라인 작업자, 생산관리팀</td><td>설비 데이터 수집, 작업지시, 실적</td><td>생산오더 연계, 실적 자동 반영</td></tr>
+    <tr><td><span class="ttag" style="background:#f0eaf8;color:#6b3fa0">Prod-IQ</span></td><td>생산관리팀, 경영진</td><td>생산 KPI, 실적 분석, 리포트</td><td>ERP + Smart Factory 데이터 집계</td></tr>
+  </tbody>
+</table>
+<div class="tip-box"><span class="label">핵심 포인트</span>모든 트랜잭션의 기준은 SAP ERP 입니다. WMS·Smart Factory·Prod-IQ 는 각 업무 단계에 특화된 시스템이며, 데이터는 ERP로 집계되어 원가·재무에 반영됩니다.</div>`;
     showPage('detail');return;
   }
   if(name==='생산 프로세스 흐름'){
-    pageDetail.innerHTML=`<div class="breadcrumb"><span class="breadcrumb-tag">시작하기</span><span>/</span><span>생산 프로세스 흐름</span></div><h1>생산 프로세스 흐름</h1><p class="page-desc">자재마스터 생성부터 원가 마감까지, PP·MM·CO 모듈에 걸친 전체 생산 프로세스 흐름을 단계별로 살펴봅니다.</p><div class="process-flow" style="overflow-x:auto"><div style="display:flex;align-items:center;gap:6px;min-width:max-content;padding:20px;background:var(--bg-subtle);border-radius:12px;border:1px solid var(--border)"><div class="flow-step flow-pp"><span class="step-sys">PP</span>자재마스터 생성</div><span class="flow-arrow">→</span><div class="flow-step flow-pp"><span class="step-sys">PP</span>마스터 관리</div><span class="flow-arrow">→</span><div class="flow-step flow-pp"><span class="step-sys">PP</span>생산계획</div><span class="flow-arrow">→</span><div class="flow-step flow-pp"><span class="step-sys">PP</span>생산오더 발행</div><span class="flow-arrow">→</span><div class="flow-step flow-wms"><span class="step-sys">WMS</span>실적전송</div><span class="flow-arrow">→</span><div class="flow-step flow-wms"><span class="step-sys">WMS</span>생산 실행</div><span class="flow-arrow">→</span><div class="flow-step flow-pp"><span class="step-sys">PP</span>생산실적 입력</div><span class="flow-arrow">→</span><div class="flow-step flow-mm" style="min-width:110px"><span class="step-sys">MM · WMS</span>GI / GR 동시처리</div><span class="flow-arrow">→</span><div class="flow-step flow-co"><span class="step-sys">CO</span>원가 마감</div></div></div><div class="tip-box"><span class="label">핵심 포인트</span>마루공장 기준: MRP 미사용, 생산오더 직접 발행(CO01), GI·GR은 실적 확정 시 동시 처리됩니다.</div>`;
+    pageDetail.innerHTML=`
+<div class="breadcrumb"><span class="breadcrumb-tag">시작하기</span><span>/</span><span>생산 프로세스 흐름</span></div>
+<h1>생산 프로세스 흐름</h1>
+<p class="page-desc">생산 마스터 등록부터 원가 마감까지, PP·MM·CO 모듈에 걸친 전체 생산 프로세스 흐름을 단계별로 살펴봅니다.</p>
+<div class="info-box"><span class="label">학습 목표</span>생산 프로세스가 마스터 관리 → 생산계획 → 생산오더 → 생산실적 → 원가 순서로 어떻게 흘러가는지 이해하고, 각 단계에서 관련 모듈(PP·MM·CO)과 시스템이 어떻게 연계되는지 파악합니다.</div>
+<h2>전체 프로세스 흐름</h2>
+<div class="process-flow">
+  <div class="flow-step flow-pp"><span class="step-sys">PP</span>마스터 관리</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step flow-pp"><span class="step-sys">PP</span>생산계획 (MRP)</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step flow-pp"><span class="step-sys">PP</span>생산오더 발행</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step flow-mm"><span class="step-sys">MM</span>원자재 출고</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step flow-sf"><span class="step-sys">Smart Factory</span>생산 실행</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step flow-pp"><span class="step-sys">PP</span>생산실적 입력</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step flow-wms"><span class="step-sys">WMS</span>완제품 입고</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step flow-co"><span class="step-sys">CO</span>원가 마감</div>
+</div>
+<h2>단계별 상세</h2>
+<table class="role-table">
+  <thead><tr><th style="width:40px">#</th><th>업무</th><th>모듈/시스템</th><th>담당</th><th>비고</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>생산 마스터 관리</td><td><span class="ttag ttag-prod">PP</span></td><td>생산관리팀</td><td>BOM, 라우팅, 생산버전 등록·관리</td></tr>
+    <tr><td>2</td><td>수요계획 / MRP 실행</td><td><span class="ttag ttag-prod">PP</span></td><td>생산관리팀</td><td>판매계획 기반 자재소요량 계산</td></tr>
+    <tr><td>3</td><td>생산오더 발행</td><td><span class="ttag ttag-prod">PP</span></td><td>생산관리팀</td><td>계획오더 → 생산오더 전환</td></tr>
+    <tr class="auto-row"><td>4</td><td>원자재 출고 (goods issue)</td><td><span class="ttag ttag-erp">MM</span></td><td><span class="auto-tag">생산오더 연계</span></td><td>생산오더 기준 원자재 자동 소비</td></tr>
+    <tr><td>5</td><td>생산 실행</td><td><span class="ttag" style="background:#faeeda;color:#b8860b">Smart Factory</span></td><td>생산라인</td><td>설비 실적 수집, 작업 지시</td></tr>
+    <tr><td>6</td><td>생산실적 입력</td><td><span class="ttag ttag-prod">PP</span></td><td>생산관리팀</td><td>수량·불량·작업시간 실적 확정</td></tr>
+    <tr class="auto-row"><td>7</td><td>완제품 입고 (goods receipt)</td><td><span class="ttag" style="background:#e8edf5;color:#1d4998">WMS</span></td><td><span class="auto-tag">I/F 자동 연계</span></td><td>생산실적 확정 후 WMS 재고 반영</td></tr>
+    <tr><td>8</td><td>원가 마감</td><td><span class="ttag" style="background:#eeedfe;color:#3c3489">CO</span></td><td>사업관리팀</td><td>실제원가 vs 표준원가 차이 분석</td></tr>
+  </tbody>
+</table>
+<div class="flow-legend">
+  <div class="flow-legend-item"><span class="flow-legend-dot" style="background:#00582c"></span><span>사용자 직접 처리 단계</span></div>
+  <div class="flow-legend-item"><span class="flow-legend-dot" style="background:#70b140;box-shadow:0 0 0 2px rgba(112,177,65,0.2)"></span><span>시스템 자동 처리 단계</span></div>
+</div>
+<div class="warn-box"><span class="label">신규자가 가장 많이 헷갈리는 점</span>생산오더는 "무엇을 얼마나 만들겠다"는 계획 단위이고, 생산실적은 "실제로 얼마나 만들었다"는 확정 단위입니다. 원가는 실적 확정 이후에야 정확하게 계산됩니다.</div>`;
     showPage('detail');return;
   }
 }
+
 function renderDetail(name,l1){
   curL2=name;
   if(name==='전체 시스템 구성도'||name==='생산 프로세스 흐름'){renderStatic(name,l1);return;}
