@@ -236,8 +236,10 @@ function openTcode(code){
     }
     h+=`<div class="tc-sec">단계별 실행 가이드</div>`;
     d.steps.forEach((s,i)=>{
-      h+=`<div class="step-row"><div class="step-n">${i+1}</div><div class="step-body">${s}</div></div>`;
-      h+=`<div class="tc-screenshot"><img src="./images/${code}/step${i+1}.png" alt="${code} 단계 ${i+1}" onerror="this.parentElement.style.display='none'"><div class="tc-screenshot-caption">▲ 단계 ${i+1} 화면</div></div>`;
+      const stepText = typeof s === 'object' ? s.text : s;
+      const stepImg  = typeof s === 'object' ? s.img  : `./images/${code}/step${i+1}.png`;
+      h+=`<div class="step-row"><div class="step-n">${i+1}</div><div class="step-body">${stepText}</div></div>`;
+      h+=`<div class="tc-screenshot"><img src="${stepImg}" alt="${code} 단계 ${i+1}" onerror="this.parentElement.style.display='none'"><div class="tc-screenshot-caption">▲ 단계 ${i+1} 화면</div></div>`;
     });
     if(d.relatedTcodes&&d.relatedTcodes.length){
       h+=`<div class="tc-sec">연관 T-code</div><div class="related-tcodes">`;
