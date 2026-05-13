@@ -891,6 +891,14 @@ function svgBPGroupLabel(x,y,text){
   return `<text x="${x}" y="${y}" font-size="12" font-weight="600" fill="#3a3a35">${text}</text>`;
 }
 
+/* Step 번호 마커 (노란 원 + 숫자) */
+function svgMarker(x,y,n){
+  return `<g>
+    <circle cx="${x}" cy="${y}" r="9" fill="#FFE9A8" stroke="#D49A00" stroke-width="1"/>
+    <text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#A85700">${n}</text>
+  </g>`;
+}
+
 /* Mockup 1 — BP 신규 생성 화면 (Req. Info 탭 활성, 상단~Contacts 까지) */
 function mockupBPCreate1(){
   return `<svg viewBox="0 0 800 920" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
