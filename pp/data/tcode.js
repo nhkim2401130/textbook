@@ -97,5 +97,66 @@ const TCODE={
     ],
     tip:"마루공장은 계획오더 없이 CO01로 생산오더를 직접 발행합니다. 저장 시 BOM 기준으로 원자재 예약(Reservation)이 자동 생성되므로, 오더 생성 전 반드시 원자재 재고를 MB52로 확인하세요.",
     relatedTcodes:["CO02","CO03","CO15","MB52"]
+  },
+
+  MB51:{
+    title:"자재 이력 조회",
+    module:"MM-IM",
+    category:"재고관리",
+    desc:"기간 내 자재의 모든 입출고·이동 트랜잭션을 시간순으로 조회합니다. 생산오더 결과 확인 시 원자재 출고(GI) 및 완제품 입고(GR) 이력을 검증하는 데 사용합니다.",
+    params:[
+      {field:"Material (자재번호)",desc:"조회할 자재 코드",example:"YJTEST-FG-004",required:false},
+      {field:"Plant (플랜트)",desc:"조회 대상 플랜트",example:"K143",required:true},
+      {field:"Posting Date (전기일)",desc:"조회 기간",example:"2026-05-01 ~ 2026-05-31",required:true},
+      {field:"Movement Type (이동유형)",desc:"특정 이동유형만 조회 시 입력<br>• 101: 입고<br>• 261: 생산오더 출고<br>• 531: 완제품 입고",example:"261",required:false}
+    ],
+    steps:[
+      "<code>MB51</code> 실행",
+      "Plant <strong>K143</strong>, 조회 기간 입력",
+      "필요 시 이동유형 필터링",
+      "실행(F8) → 트랜잭션 리스트 확인",
+      "자재별 입출고 이력 및 수량 검증"
+    ],
+    tip:"재고 차이 발생 시 원인 추적의 핵심 도구입니다. 생산오더 결과 검증 시 이동유형 261(생산출고)·531(완제품입고)로 필터링하면 해당 오더의 자재 흐름을 빠르게 확인할 수 있습니다.",
+    relatedTcodes:["MB52","CO01"]
+  },
+  ZPPR011:{
+    title:"생산오더 결과 점검 및 입력 (SAP)",
+    module:"PP (Custom)",
+    category:"생산실적",
+    desc:"생산 완료 후 SAP에서 생산오더 결과를 점검하고 실적을 입력하는 커스텀 트랜잭션입니다. 에러 체크 후 정상 건에 대해 생산 실적을 확정합니다.",
+    steps:[
+      "<code>ZPPR011</code> 실행",
+      "플랜트 및 생산오더 번호 입력 후 실행(F8)",
+      "결과 목록에서 오더별 실적 확인",
+      "실적 입력 후 저장"
+    ],
+    tip:"에러 발생 건은 원인 해소 후 재처리해야 합니다. ZPPR018(Smart Factory 연계)과 함께 운영됩니다."
+  },
+  ZPPR018:{
+    title:"생산오더 결과 점검 및 입력 (Smart Factory)",
+    module:"PP (Custom)",
+    category:"생산실적",
+    desc:"Smart Factory 시스템과 연계하여 생산오더 결과를 점검하고 실적을 입력하는 커스텀 트랜잭션입니다. Smart Factory 적용 공장에서 ZPPR011과 함께 사용합니다.",
+    steps:[
+      "<code>ZPPR018</code> 실행",
+      "플랜트 및 대상 오더 조회",
+      "Smart Factory 연계 실적 확인",
+      "결과 점검 후 저장"
+    ],
+    tip:"Smart Factory 미적용 공장(마루공장 등)은 ZPPR011만 사용합니다."
+  },
+  ZPPR041:{
+    title:"생산 가동 및 중단 실적 확인",
+    module:"PP (Custom)",
+    category:"생산실적",
+    desc:"생산오더의 가동 및 중단 실적을 조회하고 확인하는 커스텀 트랜잭션입니다. 생산오더 관리 종료 전 최종 실적을 검증하는 데 사용합니다.",
+    steps:[
+      "<code>ZPPR041</code> 실행",
+      "플랜트 및 오더 번호 또는 기간 입력",
+      "실행(F8) → 가동·중단 실적 리스트 확인",
+      "이상 건 확인 후 생산오더 관리 종료"
+    ],
+    tip:"ZPPR011/ZPPR018 처리 완료 후 최종 검증 단계에서 사용합니다."
   }
 };
