@@ -75,9 +75,9 @@ const SYSTEM={
         num:"→",title:"조회 결과에 따른 다음 단계",
         desc:"조회 결과에 따라 신규 등록 또는 변경/확장 요청으로 분기합니다.",
         bullets:[
-          "<strong>일치 정보 없음</strong> → [업무서비스 BP — 요청문서 작성] · Case #1 신규 생성 요청",
-          "<strong>기존 구매처가 있고 정보 변경/확장 필요</strong> → [업무서비스 BP — 요청문서 작성] · Case #2",
-          "<strong>고객처(Customer)는 있고 구매처 Role 추가</strong> → [업무서비스 BP — 요청문서 작성] · Case #3"
+          "<strong>일치 정보 없음</strong> → {업무서비스 BP — 요청문서 작성} · Case #1 신규 생성 요청",
+          "<strong>기존 구매처가 있고 정보 변경/확장 필요</strong> → {업무서비스 BP — 요청문서 작성} · Case #2",
+          "<strong>고객처(Customer)는 있고 구매처 Role 추가</strong> → {업무서비스 BP — 요청문서 작성} · Case #3"
         ]
       }
     ],
@@ -658,15 +658,15 @@ const DETAIL={
     sections:[{
       title:"전체 프로세스 흐름",
       svgDiagram:true,
-      summary:"요청부서가 [업무서비스 BP — 조회]에서 벤더 등록 여부를 먼저 확인하고, [업무서비스 BP — 요청문서 작성]에서 신규 또는 변경 요청문서를 작성합니다. 그린넷에서 결재가 승인되면 {ZMMR065}를 통해 SAP에 자동 반영되며, 진행 상태는 [업무서비스 BP — 상태 조회]에서 확인합니다. 오류가 있을 경우에만 SCM팀이 {ZMMR066}에서 수정합니다.",
+      summary:"요청부서가 {업무서비스 BP — 조회}에서 벤더 등록 여부를 먼저 확인하고, {업무서비스 BP — 요청문서 작성}에서 신규 또는 변경 요청문서를 작성합니다. 그린넷에서 결재가 승인되면 {ZMMR065}를 통해 SAP에 자동 반영되며, 진행 상태는 {업무서비스 BP — 상태 조회}에서 확인합니다. 오류가 있을 경우에만 SCM팀이 {ZMMR066}에서 수정합니다.",
       steps:[
-        {num:1,text:"벤더 등록 여부 조회 — [업무서비스 BP — 조회]에서 사업자등록번호·업체명으로 기존 벤더 검색하여 중복 확인",teams:["sales"]},
-        {num:2,text:"신규/변경 요청문서 작성 — [업무서비스 BP — 요청문서 작성]에서 사업자 벤더는 세금번호·대표자명·업태·업종 필수 입력, 사업자등록증 사본 등 첨부",teams:["sales"]},
+        {num:1,text:"벤더 등록 여부 조회 — {업무서비스 BP — 조회}에서 사업자등록번호·업체명으로 기존 벤더 검색하여 중복 확인",teams:["sales"]},
+        {num:2,text:"신규/변경 요청문서 작성 — {업무서비스 BP — 요청문서 작성}에서 사업자 벤더는 세금번호·대표자명·업태·업종 필수 입력, 사업자등록증 사본 등 첨부",teams:["sales"]},
         {num:3,text:"요청문서 결재 상신 — 입력한 문서를 저장하고 그린넷 기안문으로 상신",teams:["sales"]},
         {num:4,text:"요청문서 결재 승인 — 그린넷 결재선의 최종 승인 처리. 승인 완료 시 자동으로 다음 단계 진행",teams:["sales"]},
         {num:5,text:"벤더 자동 생성·변경 — 결재 승인 후 최대 5분 이내 {ZMMR065}로 SAP 벤더마스터 자동 반영",teams:["erp"]},
         {num:6,text:"오류 발생 시 수정 — 자동 처리 실패 건만 SCM팀이 {ZMMR066}으로 확인·수정·재처리",teams:["erp"]},
-        {num:7,text:"요청문서 상태 조회 — [업무서비스 BP — 상태 조회]의 BP Request Status에서 진행 상태 확인 (Requested / Approved(1st) / Completed / Rejected)",teams:["sales"]}
+        {num:7,text:"요청문서 상태 조회 — {업무서비스 BP — 상태 조회}의 BP Request Status에서 진행 상태 확인 (Requested / Approved(1st) / Completed / Rejected)",teams:["sales"]}
       ],
       teamTable:[
         {team:"요청부서",key:"sales",tasks:"벤더 등록 여부 조회, 신규/변경 요청문서 작성, 결재 상신·승인, 상태 조회 (업무서비스 BP + 그린넷)"},
