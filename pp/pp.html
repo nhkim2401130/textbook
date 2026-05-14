@@ -379,8 +379,12 @@ function renderDetail(name,l1){
   if(d.definition)h+=`<div class="info-box"><span class="label">프로세스 개요</span>${d.definition}</div>`;
   d.sections.forEach((sec,idx)=>{
     h+=`<div class="sec-card"><div class="sec-card-head"><div class="sec-num">${idx+1}</div><div class="sec-head-title">${sec.title}</div></div><div class="sec-body">`;
+    if(sec.image||sec.svgDiagram){h+=`<div class="diag-label">Process flow diagram</div>`;}
+    if(sec.image){
+      const cap=sec.imageCaption?`<div style="text-align:center;margin-top:8px;font-size:.9em;color:var(--text-muted)">${sec.imageCaption}</div>`:'';
+      h+=`<div class="mermaid-wrap"><img src="${sec.image}" alt="${sec.title||''}" style="max-width:100%;height:auto;display:block;margin:0 auto" loading="lazy" onerror="this.parentElement.style.display='none'">${cap}</div>`;
+    }
     if(sec.svgDiagram){
-      h+=`<div class="diag-label">Process flow diagram</div>`;
       let svg;
       if(sec.svgDiagramId==='yearlyMaster') svg=generateYearlyMasterDiagram();
       else if(sec.svgDiagramId==='materialMasterGeneral') svg=generateMaterialMasterGeneralDiagram();
